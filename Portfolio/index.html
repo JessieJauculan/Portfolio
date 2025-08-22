@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">MyPortfolio</div>
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="nav-links" id="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero container" id="home">
+    <div class="hero-text">
+      <h1>Hello, I'm Jessie</h1>
+      <p>Aspiring IT Professional passionate about web development, design, and problem-solving.</p>
+      <a href="JESSIE ANN JAUCULAN - CV.pdf" download class="btn-resume">Download Resume</a>
+    </div>
+    
+    <div class="hero-img">
+      <img src="DSC_6011.JPG" alt="My Photo">
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="container">
+    <h2>About Me</h2>
+    <p style="text-align:center; max-width:700px; margin:auto;">
+      I hold a degree in Information Technology at Cavite State University Imus Campus.
+      Passionate about UI/UX, web development, and delivering creative but professional designs.
+    </p><br>
+    <p style="text-align:center; max-width:700px; margin:auto;">
+      I recently finished my intership last June 2025 at Foundever - Alabang as IT support specialist.
+    </p>
+  </section>
+
+  <!-- Projects (Slider) -->
+  <section id="projects" class="container">
+    <h2>Projects</h2>
+    <div class="slider">
+      <div class="slides">
+        <div class="project-card">
+          <img src="39.jpg" alt="Project 1">
+          <h3>39'ers Managment with Online Ordering System</h3>
+          <p>Milk Tea Shop management system with online ordering.</p>
+        </div>
+        <div class="project-card">
+          <img src="Screenshot (130).png" alt="Project 2">
+          <h3> Premier Drip We-based Information System and Service Reservation</h3>
+          <p>Web-based service booking and information management.</p>
+        </div>
+        <div class="project-card">
+          <img src="https://via.placeholder.com/400x250" alt="Project 3">
+          <h3>Mitsubishi Employer's Page</h3>
+          <p>Graphic design for business posting.</p>
+        </div>
+        <div class="project-card">
+          <img src="https://via.placeholder.com/400x250" alt="Project 4">
+          <h3>Poster Designs</h3>
+          <p>Social Media Contents</p>
+        </div>
+        <div class="project-card">
+          <img src="39.jpg" alt="Project 5">
+          <h3>System Project</h3>
+          <p>Inventory management and online store.</p>
+        </div>
+        <div class="project-card">
+          <img src="Screenshot (130).png" alt="Project 6">
+          <h3>Reservation Platform</h3>
+          <p>Client booking and scheduling system.</p>
+        </div>
+      </div>
+
+      <!-- Navigation Arrows -->
+      <button class="prev" onclick="moveSlide(-1)">❮</button>
+      <button class="next" onclick="moveSlide(1)">❯</button>
+
+      <!-- Dots -->
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="container">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>      
+      <div class="skill">MySQL</div>
+      <div class="skill">Canva</div>
+      <div class="skill">Adobe Photoshop</div>
+      <div class="skill">Figma</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">React</div>
+
+    </div>
+  </section>
+
+<!-- Testimonials -->
+<section id="testimonials" class="container">
+  <h2>Testimonials</h2>
+  <div class="testimonial-slider">
+    <button class="testimonial-btn prev">&#10094;</button>
+    <div class="testimonial-track">
+      <div class="testimonial">
+        <p>"Jessie consistently finished her task in a timely manner. She is easy to adapt and work with her task efficiently"</p>
+        <p> - Sir Richard Tuazon (Internship Supervisor)  </p>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="testimonial">
+        <p>"Her designs are professional and modern."</p>
+        <p> - Bryan Alanonay  </p>
+        <div class="stars">★★★★☆</div>
+      </div>
+      <div class="testimonial">
+        <p>"A hardworking individual who adapts quickly."</p>
+        <p> - Red Rubio (Internship Trainor)  </p>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="testimonial">
+    </div>
+    <button class="testimonial-btn next">&#10095;</button>
+  </div>
+</section>
+<script>
+  const track = document.querySelector('.testimonial-track');
+  const testimonials = document.querySelectorAll('.testimonial');
+  const prevBtn = document.querySelector('.testimonial-btn.prev');
+  const nextBtn = document.querySelector('.testimonial-btn.next');
+  
+  let index = 0;
+  
+  function showTestimonial(n) {
+    index = (n + testimonials.length) % testimonials.length;
+    track.style.transform = `translateX(-${index * 100}%)`;
+  }
+  
+  prevBtn.addEventListener('click', () => showTestimonial(index - 1));
+  nextBtn.addEventListener('click', () => showTestimonial(index + 1));
+  
+  // Auto-slide every 5 seconds
+  setInterval(() => showTestimonial(index + 1), 5000);
+  </script>
+  
+<!-- Contact -->
+<section id="contact" class="container">
+  <h2>Contact Me</h2>
+  
+  <!-- Contact Form -->
+  <form action="mailto:jessieannjauculan24@gmail.com" method="post" enctype="text/plain">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+
+  <!-- Social Media -->
+  <div class="social-links">
+    <a href="https://www.facebook.com/jessieann.jauculan" target="_blank">
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook">
+    </a>
+    <a href="https://www.instagram.com/jessie2k02" target="_blank">
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram">
+    </a>
+    <a href="https://www.linkedin.com/in/jessie-ann-jauculan-6a5610351/" target="_blank">
+      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn">
+    </a>
+  </div>
+</section>
+
+
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Jessie Jauculan. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    function toggleMenu() {
+      document.getElementById("nav-links").classList.toggle("active");
+    }
+
+    // Project Slider
+    let currentIndex = 0;
+    const slides = document.querySelector(".slides");
+    const slideCount = document.querySelectorAll(".project-card").length;
+    const cardsPerSlide = () => window.innerWidth <= 600 ? 1 : window.innerWidth <= 1024 ? 2 : 4;
+    const dotsContainer = document.getElementById("dots");
+
+    function getTotalSlides() {
+      return Math.ceil(slideCount / cardsPerSlide());
+    }
+
+    // Create dots dynamically
+    function createDots() {
+      dotsContainer.innerHTML = "";
+      for (let i = 0; i < getTotalSlides(); i++) {
+        const dot = document.createElement("span");
+        dot.addEventListener("click", () => moveToSlide(i));
+        dotsContainer.appendChild(dot);
+      }
+      updateDots();
+    }
+
+    function moveSlide(step) {
+      currentIndex = (currentIndex + step + getTotalSlides()) % getTotalSlides();
+      updateSlide();
+    }
+    function moveToSlide(index) {
+      currentIndex = index;
+      updateSlide();
+    }
+    function updateSlide() {
+      slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+      updateDots();
+    }
+    function updateDots() {
+      const dots = document.querySelectorAll(".dots span");
+      dots.forEach(dot => dot.classList.remove("active"));
+      if (dots[currentIndex]) dots[currentIndex].classList.add("active");
+    }
+
+    window.addEventListener("resize", () => {
+      currentIndex = 0;
+      createDots();
+      updateSlide();
+    });
+
+    createDots();
+  </script>
+</body>
+</html>
